@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LumiLotus - Nhà Chữa Lành | Tuning Sound, Healing Soul</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Quicksand:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- THIẾT LẬP MÀU SẮC THƯƠNG HIỆU --- */
+        :root {
+            --bg-color: #0c1222;       /* Màu Đen Tím Than */
+            --text-color: #ffd1ff;     /* Màu Hồng Nhạt/Tím Oải Hương Nhạt */
+            --accent-color: #622b6e;   /* Màu Tím Đậm/Tím Hoàng Gia */
+            --white: #ffffff;
+            --gold: #d4af37;           /* Màu bổ trợ cho sự sang trọng */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 500;
+            border: 1px solid var(--accent-color);
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--text-color);
+            border: 1px solid var(--text-color);
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: rgba(12, 18, 34, 0.95);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 209, 255, 0.1);
+        }
+
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            font-family: 'Cormorant Garamond', serif;
+            letter-spacing: 2px;
+            color: var(--text-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(12, 18, 34, 0.7), rgba(12, 18, 34, 0.7)), url('https://images.unsplash.com/photo-1515023115689-589c33041697?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80'); /* Placeholder Image */
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .hero-content p.slogan {
+            font-size: 1.5rem;
+            font-style: italic;
+            margin-bottom: 20px;
+            color: var(--gold);
+        }
+
+        .hero-content p.desc {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about {
+            padding: 80px 0;
+            background-color: var(--bg-color);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--text-color);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .highlight-box {
+            border: 1px solid var(--accent-color);
+            padding: 30px;
+            border-radius: 10px;
+            background: rgba(98, 43, 110, 0.1);
+        }
+
+        /* --- SERVICES SECTION --- */
+        .services {
+            padding: 80px 0;
+            background-color: #151e36; /* Nhạt hơn màu nền chính một chút */
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--bg-color);
+            padding: 40px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 209, 255, 0.1);
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--text-color);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--text-color);
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .service-card ul {
+            text-align: left;
+            margin-top: 15px;
+            padding-left: 20px;
+        }
+        
+        .service-card ul li {
+            list-style-type: disc;
+            margin-bottom: 8px;
+        }
+
+        /* --- FOUNDER SECTION --- */
+        .founder {
+            padding: 80px 0;
+        }
+
+        .founder-flex {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .founder-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background-color: #ddd; 
+            margin-bottom: 30px;
+            border: 3px solid var(--text-color);
+            object-fit: cover;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .founder-info h3 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .founder-info p.role {
+            color: var(--gold);
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .certifications {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        
+        .certifications li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .certifications li::before {
+            content: "•";
+            color: var(--text-color);
+            position: absolute;
+            left: 0;
+        }
+
+        /* --- QUOTE SECTION --- */
+        .quote-section {
+            padding: 60px 0;
+            background-color: var(--accent-color);
+            text-align: center;
+            color: var(--white);
+        }
+
+        .quote-text {
+            font-size: 1.8rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #050810;
+            padding: 50px 0;
+            border-top: 1px solid rgba(255, 209, 255, 0.1);
+            font-size: 0.9rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--text-color);
+            border-bottom: 1px solid var(--accent-color);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .footer-col p {
+            margin-bottom: 10px;
+        }
+
+        .social-links a {
+            margin-right: 15px;
+            font-weight: bold;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .nav-links {
+                display: none; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-flex">
+            <div class="logo">LumiLotus</div> 
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#about">Về LumiLotus</a></li>
+                    <li><a href="#services">Dịch vụ</a></li>
+                    <li><a href="#founder">Người hướng dẫn</a></li>
+                    <li><a href="#contact">Liên hệ</a></li>
+                </ul>
+            </nav>
+            <a href="#contact" class="btn" style="margin-top: 0;">Đặt lịch ngay</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>LumiLotus - Nhà Chữa Lành</h1> 
+            <p class="slogan">"Tuning sound, healing soul"</p> 
+            <p class="desc">
+                Không gian trị liệu Chuông xoay & Yoga Nidra tại Đà Lạt. <br>
+                Nơi bạn dừng lại, lắng nghe, thở sâu và chữa lành từ bên trong. 
+            </p>
+            <a href="#services" class="btn">Khám phá hành trình</a>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">Câu chuyện thương hiệu</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>
+                        <strong>LumiLotus</strong> được lấy cảm hứng từ <em>Luminary</em> (nhật nguyệt) và <em>Lotus</em> (hoa sen). 
+                        Chúng tôi là nơi chia sẻ những bài học kinh nghiệm trong hành trình chữa lành, 
+                        là cầu nối giúp bạn nhận diện sâu bên trong và khơi gợi sức mạnh nội tại.
+                    </p>
+                    <p>
+                        Tại Đà Lạt, LumiLotus hiện diện như một "Nhà chữa lành" với phong cách trải nghiệm đặc trưng: 
+                        chậm rãi, tĩnh lặng và gần gũi với thiên nhiên.
+                    </p>
+                    <div class="highlight-box">
+                        <p><strong>Giá trị cốt lõi:</strong></p>
+                        <ul>
+                            <li>✨ <strong>Sự bình yên (Peace):</strong> Không gian tĩnh lặng giữa cuộc sống ồn ào.</li>
+                            <li>✨ <strong>Sự thấu hiểu (Insight):</strong> Hiểu mình để sửa mình.</li>
+                            <li>✨ <strong>Sự chữa lành (Healing):</strong> Chuyển hóa nỗi đau thành sự cân bằng.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="about-img">
+                     <img src="582695098_871040165257417_8195797883104259948_n.jpg" alt="Không gian LumiLotus Đà Lạt" style="width: 100%; border-radius: 10px; border: 1px solid var(--text-color);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="quote-section">
+        <div class="container">
+            <p class="quote-text">
+                "Âm thanh có thể chạm tới nơi mà bàn tay không chạm tới. <br>
+                Và sự thư giãn sâu là con đường ngắn nhất đưa ta về lại với chính mình." 
+            </p>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Hệ Sinh Thái Chữa Lành</h2> 
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🔔</div>
+                    <h3>Sound Healing & Tắm Âm Thanh</h3> 
+                    <p>Sử dụng Chuông xoay Tây Tạng, Chuông Fullmoon và Chuông Thạch Anh để đả thông kinh mạch.</p>
+                    <ul>
+                        <li>Sound Bath (Tắm âm thanh) thư giãn sâu.</li>
+                        <li>Trị liệu cá nhân 1:1 giảm đau nhức.</li>
+                        <li>Đào tạo "Chuông xoay chuyên sâu".</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🧘‍♀️</div>
+                    <h3>Yoga Nidra - Thư giãn sâu</h3> 
+                    <p>Phương pháp "Yoga ngủ" giúp phục hồi năng lượng tương đương giấc ngủ dài trong thời gian ngắn.</p>
+                    <ul>
+                        <li>Giảm căng thẳng, lo âu, mất ngủ.</li>
+                        <li>Khóa tu dưỡng (Retreat) tại Đà Lạt.</li>
+                        <li>Tăng khả năng tập trung và sáng tạo.</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🔮</div>
+                    <h3>Bát Tự & Huyền Học</h3> 
+                    <p>Tiếp cận dưới góc độ "Thấu hiểu để chuyển hóa" (Life Coaching).</p>
+                    <ul>
+                        <li>Tư vấn Bát Tự (Tứ trụ).</li>
+                        <li>Kỳ Môn Độn Giáp & Chiêm Tinh.</li>
+                        <li>Giúp ra quyết định đúng đắn.</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="text-align: center;">
+                <a href="#contact" class="btn">Đăng ký tư vấn</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="founder" class="founder">
+        <div class="container founder-flex">
+            <h2 class="section-title">Người Hướng Dẫn</h2>
+            <div class="founder-img" style="background-image: url('z7244190619346_1983dbb93f0926c87e15e71b80a8a912.jpg');"></div> 
+            <div class="founder-info">
+                <h3>Parvati Hồ Trần Như Thủy</h3> 
+                <p class="role">Founder / Master / Instructor</p>
+                <div class="certifications">
+                    <p><strong>Hồ sơ năng lực & Bằng cấp:</strong></p>
+                    <ul>
+                        <li>Tibetan Singing Bowl Therapy and Sound Healing tại Nepal.</li>
+                        <li>Giáo viên Yoga Nidra quốc tế 200h (bởi Swami Yogaratna).</li>
+                        <li>Giáo viên Yoga 300h (La Vie Est Belle).</li>
+                        <li>Reiki Level 1 - 2 (Thiện Tâm Academy).</li>
+                        <li>Nghiên cứu chuyên sâu Bát Tự, Kỳ Môn, Chiêm Tinh Tiền Kiếp.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>LumiLotus</h4>
+                <p>Nhà chữa lành (Healing House)</p>
+                <p>Địa điểm: Hẻm 2 Đặng Thái Thân, P3, Đà Lạt.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Liên Hệ</h4>
+                <p>📞 Hotline: 0906 31 33 29</p>
+                <p>📧 Email: lumilotusvn@gmail.com</p>
+                <div class="social-links" style="margin-top: 10px;">
+                    <a href="#">Facebook</a>
+                    <a href="#">Instagram</a> 
+                </div>
+                <p style="margin-top: 10px; font-size: 0.8rem;">Link tổng hợp: linktr.ee/LumiLotus</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Thông Điệp</h4>
+                <p><em>"Cảm nhận từng sự rung động từ chuông chạm nhẹ vào làn da, và rồi đi sâu vào tâm trí..."</em></p>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.05); color: #666;">
+            &copy; 2025 LumiLotus. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
